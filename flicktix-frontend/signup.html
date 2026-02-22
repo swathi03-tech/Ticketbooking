@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up | EduTechX</title>
+<style>
+    
+    /* General Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    /* Background */
+    body {
+        background: radial-gradient(circle, #16151a, #1d1b23); /* Dark grey gradient */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    
+    /* Signup Box */
+    .outer {
+        background: rgba(45, 42, 53, 0.95); /* Dark Grey with transparency */
+        color: white;
+        padding: 40px;
+        width: 450px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 15px rgba(255, 0, 0, 0.2); /* Soft red glow */
+        text-align: center;
+    }
+    
+    /* Heading */
+    h2 {
+        color: #e63946; /* Red theme */
+        margin-bottom: 15px;
+    }
+    
+    /* Input Fields */
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #555;
+        background: #25232e; /* Dark grey input background */
+        color: #fff;
+        border-radius: 6px;
+        outline: none;
+        transition: 0.3s;
+    }
+    
+    input::placeholder {
+        color: #aaa;
+    }
+    
+    input:focus {
+        border-color: #e63946;
+        box-shadow: 0 0 8px rgba(230, 57, 70, 0.5);
+    }
+    
+    /* Button */
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: #e63946;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    
+    button:hover {
+        background: #b52b36;
+    }
+    
+    /* Return to Login */
+    .return-link {
+        text-align: center;
+        margin-top: 10px;
+    }
+    
+    .return-link a {
+        color: #e63946; /* Red for contrast */
+        text-decoration: none;
+    }
+    
+    .return-link a:hover {
+        text-decoration: underline;
+    }
+</style>    
+
+</head>
+
+<body>
+
+    <div class="outer">
+
+        <h2>Sign Up</h2>
+
+        <form id="signUpForm">
+
+            <input type="email" id="email" placeholder="Email" required>
+
+            <input type="text" id="username" placeholder="Username" required>
+
+            <input type="password" id="password" placeholder="Password" required>
+
+            <input type="password" id="confirm_password" placeholder="Confirm Password" required>
+
+            <input type="tel" id="phno" placeholder="Phone Number" pattern="[0-9]{10}" required maxlength="10">
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <div class="return-link">
+
+            <p>Already have an account? <a href="login.html">Back to Login</a></p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        document.getElementById("signUpForm").addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+
+
+            const email = document.getElementById("email").value;
+
+            const username = document.getElementById("username").value;
+
+            const password = document.getElementById("password").value;
+
+            const confirmPassword = document.getElementById("confirm_password").value;
+
+            const phone = document.getElementById("phno").value;
+
+
+
+            if (password !== confirmPassword) {
+
+                alert("Passwords do not match!");
+
+                return;
+
+            }
+
+
+
+            try {
+
+                const response = await fetch('http://localhost:4000/signup', {
+
+                    method: 'POST',
+
+                    headers: { 'Content-Type': 'application/json' },
+
+                    body: JSON.stringify({ email, username, password, phone }),
+
+                });
+
+
+
+                const data = await response.json();
+
+
+
+                if (!response.ok) {
+
+                    throw new Error(data.error || "Unknown error");
+
+                }
+
+
+
+                alert(data.message);
+
+                window.location.href = "login.html";
+
+
+
+            } catch (error) {
+
+                alert("Signup failed: " + error.message);
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

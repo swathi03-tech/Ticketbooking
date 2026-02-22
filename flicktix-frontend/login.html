@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FlickTix</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="outerbox">
+        <div class="rightside">
+            <h2>Login</h2>
+            <p>Welcome back! Please login to your account.</p>
+
+            <form id="loginForm">
+                <div class="box-1">
+                    <center>
+                        <input type="email" id="email" placeholder="Email" autocomplete="off" required>
+                        <br>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </center>
+                </div>
+
+                <div class="box-2">
+                    <div class="first">
+                        <p>Register <a href="signup.html">Sign up</a></p>
+                    </div>
+                    <div class="second">
+                        <a href="forgotpassword.html"><p>Forgot password?</p></a>
+                    </div>
+                </div>
+
+                <div class="remember">
+                    <input type="checkbox" id="remember"><label for="remember"> Remember me</label>
+                </div>
+
+                <div class="box-3">
+                    <div class="btn">
+                        <button type="submit">Login</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async function (event) {
+            event.preventDefault(); // Prevent form submission refresh
+    
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+    
+            const loginData = { email, password };
+    
+            try {
+                const response = await fetch('http://localhost:4000/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(loginData),
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Unknown error");
+                }
+
+                localStorage.setItem("authToken", data.token);
+                alert(data.message); 
+                window.location.href = "index.html"; 
+
+            } catch (error) {
+                alert("Login failed: " + error.message);
+            }
+        });
+    </script>
+</body>
+</html>

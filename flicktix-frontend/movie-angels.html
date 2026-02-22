@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angels - Movie Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #222;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            margin: 50px auto;
+            width: 50%;
+        }
+        .movie-img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .book-btn {
+            background: #b100cd;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .book-btn:hover {
+            background: #9000a5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Angels</h2>
+        <img src="C:\Users\kalai\Pictures\flick tix\m1.jpg" class="movie-img" alt="Angels Movie">
+        <p>A suspense thriller about a detective investigating mysterious events.</p>
+        <div class="details">
+            <p><strong>Genre:Thriller</strong> <span id="movie-genre"></span></p>
+            <p><strong>Duration:2hrs30mins</strong> <span id="movie-duration"></span></p>
+            <p><strong>Director:John Doe</strong> <span id="movie-director"></span></p>
+            <p><strong>Release Date:12-05-2023</strong> <span id="movie-releaseDate"></span></p>
+            <p id="movie-description"></p>
+        </div>
+        <button class="book-btn" onclick="bookNow()">Book Now</button>
+    </div>
+
+    <script>
+        function bookNow() {
+            window.location.href = "seating.html";
+        }
+    </script>
+</body>
+</html>

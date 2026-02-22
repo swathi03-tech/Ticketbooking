@@ -1,0 +1,142 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background Styling */
+body {
+    background: radial-gradient(circle, #16151a, #1d1b23); /* Dark grey gradient */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Outer Box */
+.outerbox {
+    width: 400px;
+    background: rgba(45, 42, 53, 0.95); /* Dark Grey with slight transparency */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 15px rgba(255, 0, 0, 0.2); /* Soft red glow */
+    text-align: center;
+}
+
+/* Heading */
+.rightside h2 {
+    color: #e63946; /* Red theme */
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+/* Input Fields */
+.box-1 input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #555;
+    background: #25232e; /* Dark grey input background */
+    color: #fff;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.box-1 input::placeholder {
+    color: #aaa;
+}
+
+.box-1 input:focus {
+    border-color: #e63946;
+    box-shadow: 0 0 8px rgba(230, 57, 70, 0.5);
+}
+
+/* Register & Forgot Password */
+.box-2 {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.box-2 a {
+    color: #e63946; /* Red for contrast */
+    text-decoration: none;
+}
+
+.box-2 a:hover {
+    text-decoration: underline;
+}
+
+/* Remember Me */
+.remember {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    margin-top: 10px;
+    color: #bbb;
+}
+
+.remember input {
+    margin-right: 5px;
+}
+
+/* Login Button */
+.box-3 {
+    text-align: center;
+    margin-top: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #e63946;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #b52b36;
+}
+
+/* Social Login Buttons */
+.social-login {
+    margin-top: 15px;
+}
+
+.google-btn, .facebook-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 5px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.google-btn {
+    background: #e63946;
+    color: white;
+}
+
+.google-btn:hover {
+    background: #b52b36;
+}
+
+.facebook-btn {
+    background: #3b5998;
+    color: white;
+}
+
+.facebook-btn:hover {
+    background: #2d4373;
+}

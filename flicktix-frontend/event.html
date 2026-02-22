@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - FlixTix</title>
+    <link rel="stylesheet" href="event.css">
+    <script defer src="event.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🎉 Upcoming Events - FlixTix 🎉</h1>
+    </header>
+
+    <!-- Events Section -->
+    <section class="events-container">
+
+        <!-- Example Event -->
+        <div class="event">
+            <img src="C:\Users\kalai\Pictures\flick tix\c1.jpg" alt="Concert Night">
+            <h2>Concert Night</h2>
+            <p>🎤 Live music event featuring top artists.</p>
+            <button onclick="bookNow('Concert Night', 'Live music concert with top artists!', 'March 10, 2025', '7:00 PM', 'Chennai, India', 250)">Book Now</button>
+        </div>
+
+        <div class="event">
+            <img src="C:\Users\kalai\Pictures\flick tix\c3.jpg" alt="Movie Premiere">
+            <h2>Movie Premiere</h2>
+            <p>🎬 Exclusive first screening of the latest blockbuster.</p>
+            <button onclick="bookNow('Movie Premiere', 'Exclusive premiere of the latest blockbuster.', 'March 15, 2025', '6:00 PM', 'PVR Cinemas, Bangalore', 350)">Book Now</button>
+        </div>
+
+        <div class="event">
+            <img src="C:\Users\kalai\Pictures\flick tix\c2.jpg" alt="Comedy Show">
+            <h2>Stand-Up Comedy Show</h2>
+            <p>😂 Get ready for a night full of laughter.</p>
+            <button onclick="bookNow('Stand-Up Comedy Show', 'Laugh out loud with the best comedians!', 'March 20, 2025', '8:30 PM', 'Mumbai Auditorium', 200)">Book Now</button>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 FlixTix. Book your entertainment now!</p>
+    </footer>
+
+    <script>
+        function bookNow(title, description, date, time, location, price) {
+            localStorage.setItem("selectedEvent", title);
+            localStorage.setItem("eventDescription", description);
+            localStorage.setItem("eventDate", date);
+            localStorage.setItem("eventTime", time);
+            localStorage.setItem("eventLocation", location);
+            localStorage.setItem("ticketPrice", price);
+            window.location.href = "booking.html";
+        }
+    </script>
+
+</body>
+</html>

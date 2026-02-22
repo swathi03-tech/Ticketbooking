@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(to right, rgb(162, 216, 162), rgb(102, 194, 102));
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 400px;
+    }
+    h2 {
+      color: green;
+      font-size: 24px;
+    }
+    .receipt {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f8f8f8;
+      border-radius: 5px;
+      text-align: left;
+    }
+    .receipt p {
+      margin: 8px 0;
+      font-size: 16px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 15px;
+      background: green;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Your Ticket is Booked Successfully!</h2>
+    <div class="receipt">
+      <p><strong>Tickets:</strong> <span id="ticketCount">0</span></p>
+      <p><strong>Total Amount:</strong> ₹<span id="totalAmount">0</span></p>
+      <p><strong>Payment Status:</strong> Paid</p>
+      <p><strong>Booking ID:</strong> <span id="bookingID"></span></p>
+    </div>
+    <a href="index.html" class="btn">Go Back to Home</a>
+  </div>
+
+  <script>
+    document.getElementById("ticketCount").textContent = localStorage.getItem("ticketCount") || "0";
+    document.getElementById("totalAmount").textContent = localStorage.getItem("totalAmount") || "0";
+    
+    // Generate random booking ID
+    document.getElementById("bookingID").textContent = "FLIX" + Math.floor(Math.random() * 1000000);
+  </script>
+</body>
+</html>
